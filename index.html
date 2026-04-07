@@ -1,0 +1,1533 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>La Iglesia según la Biblia — Estudio Bíblico Adventista</title>
+  <meta name="description" content="Estudio bíblico interactivo sobre la Iglesia desde la perspectiva adventista. Doctrina sólida, versículos, quiz y aplicación práctica."/>
+  <link rel="stylesheet" href="styles.css"/>
+  <!-- Tipografías: Playfair Display (display elegante) + Lora (cuerpo serif refinado) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════════════════
+       BARRA DE PROGRESO SUPERIOR (lectura/secciones)
+  ══════════════════════════════════════════════════ -->
+  <div id="progress-track" role="progressbar" aria-label="Progreso del estudio" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+    <div id="progress-fill"></div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════
+       HEADER FIJO — Logo + Nav + Controles
+  ══════════════════════════════════════════════════ -->
+  <header id="site-header">
+    <div class="header-container">
+
+      <!-- Marca / Logo -->
+      <div class="brand" role="banner">
+        <div class="brand-cross" aria-hidden="true">✦</div>
+        <div class="brand-text">
+          <span class="brand-name">Verdad Presente</span>
+          <span class="brand-tagline">Estudio Bíblico Adventista</span>
+        </div>
+      </div>
+
+      <!-- Navegación principal (desktop) -->
+      <nav id="desktop-nav" aria-label="Secciones del estudio">
+        <button class="nav-link active" data-target="inicio">Inicio</button>
+        <button class="nav-link" data-target="que-es">¿Qué es?</button>
+        <button class="nav-link" data-target="cuerpo">Cuerpo</button>
+        <button class="nav-link" data-target="remanente">Remanente</button>
+        <button class="nav-link" data-target="mision">Misión</button>
+        <button class="nav-link" data-target="unidad">Unidad</button>
+        <button class="nav-link" data-target="creyente">Creyente</button>
+        <button class="nav-link" data-target="quiz">Quiz</button>
+        <button class="nav-link" data-target="recursos">Recursos</button>
+      </nav>
+
+      <!-- Controles de la UI -->
+      <div class="header-actions">
+        <button id="theme-toggle" aria-label="Cambiar tema" title="Modo oscuro / claro">
+          <span class="theme-icon" aria-hidden="true">◐</span>
+        </button>
+        <button id="menu-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Indicador de sección activa -->
+    <div class="section-indicator" id="section-indicator" aria-live="polite">
+      <span id="section-name-display">Inicio</span>
+      <span class="progress-text" id="progress-text">0 / 7 secciones</span>
+    </div>
+  </header>
+
+  <!-- ══════════════════════════════════════════════════
+       MENÚ MÓVIL (drawer lateral)
+  ══════════════════════════════════════════════════ -->
+  <div id="mobile-overlay" aria-hidden="true"></div>
+  <nav id="mobile-menu" aria-label="Menú móvil" aria-hidden="true">
+    <div class="mobile-menu-header">
+      <span class="brand-name">Verdad Presente</span>
+      <button id="close-menu" aria-label="Cerrar menú">✕</button>
+    </div>
+    <div class="mobile-nav-links">
+      <button class="nav-link active" data-target="inicio">🏠 Inicio</button>
+      <button class="nav-link" data-target="que-es">📖 ¿Qué es la Iglesia?</button>
+      <button class="nav-link" data-target="cuerpo">🫀 Cuerpo de Cristo</button>
+      <button class="nav-link" data-target="remanente">🔔 Iglesia Remanente</button>
+      <button class="nav-link" data-target="mision">🌍 Misión de la Iglesia</button>
+      <button class="nav-link" data-target="unidad">🤝 Unidad y Comunidad</button>
+      <button class="nav-link" data-target="creyente">🌱 El Creyente</button>
+      <button class="nav-link" data-target="quiz">🧠 Quiz Interactivo</button>
+      <button class="nav-link" data-target="recursos">🔗 Recursos</button>
+    </div>
+    <div class="mobile-menu-footer">
+      <span>Basado en Sola Scriptura</span>
+    </div>
+  </nav>
+
+  <!-- ══════════════════════════════════════════════════
+       CONTENIDO PRINCIPAL — Contenedor SPA
+  ══════════════════════════════════════════════════ -->
+  <main id="main-content">
+
+    <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+         SECCIÓN 0: INICIO / HERO
+    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+    <section id="inicio" class="page-section active" aria-labelledby="inicio-title">
+      <div class="hero-canvas">
+        <!-- Decoración de fondo -->
+        <div class="hero-deco-ring" aria-hidden="true"></div>
+        <div class="hero-deco-cross" aria-hidden="true">✦</div>
+
+        <div class="hero-content">
+          <div class="hero-eyebrow fade-up delay-1">Estudio Bíblico Interactivo · IASD</div>
+
+          <h1 id="inicio-title" class="hero-title fade-up delay-2">
+            La Iglesia<br><em>según la Biblia</em>
+          </h1>
+
+          <p class="hero-lead fade-up delay-3">
+            Descubre qué enseña la Palabra de Dios sobre la Iglesia: su naturaleza, 
+            su misión, su unidad y su papel profético en los últimos días.
+          </p>
+
+          <!-- Cita de apertura -->
+          <figure class="hero-verse fade-up delay-4">
+            <blockquote>
+              "Sobre esta roca edificaré mi iglesia, y las puertas del Hades no prevalecerán contra ella."
+            </blockquote>
+            <figcaption>— Mateo 16:18</figcaption>
+          </figure>
+
+          <!-- Botones CTA -->
+          <div class="hero-cta fade-up delay-5">
+            <button class="btn btn-primary" data-target="que-es">
+              Comenzar el estudio
+              <span class="btn-arrow" aria-hidden="true">→</span>
+            </button>
+            <button class="btn btn-outline" data-target="quiz">
+              Ir al Quiz
+            </button>
+          </div>
+
+          <!-- Estadísticas rápidas -->
+          <div class="hero-stats fade-up delay-6">
+            <div class="stat-item">
+              <span class="stat-number">7</span>
+              <span class="stat-label">Temas bíblicos</span>
+            </div>
+            <div class="stat-divider" aria-hidden="true"></div>
+            <div class="stat-item">
+              <span class="stat-number">30+</span>
+              <span class="stat-label">Versículos</span>
+            </div>
+            <div class="stat-divider" aria-hidden="true"></div>
+            <div class="stat-item">
+              <span class="stat-number">21</span>
+              <span class="stat-label">Preguntas de quiz</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cuadrícula de temas -->
+      <div class="section-inner">
+        <h2 class="subsection-title fade-up">¿Qué estudiaremos?</h2>
+        <div class="topic-grid">
+
+          <article class="topic-card fade-up delay-1" data-target="que-es" tabindex="0" role="button" aria-label="Ir a ¿Qué es la Iglesia?">
+            <div class="card-icon">🏛️</div>
+            <h3>¿Qué es la Iglesia?</h3>
+            <p>El fundamento bíblico de la ekklesia y su significado profundo.</p>
+            <span class="card-ref">Mat 16:18 · Ef 2:19-22</span>
+          </article>
+
+          <article class="topic-card fade-up delay-2" data-target="cuerpo" tabindex="0" role="button" aria-label="Ir a Cuerpo de Cristo">
+            <div class="card-icon">🫀</div>
+            <h3>Cuerpo de Cristo</h3>
+            <p>La Iglesia como organismo vivo donde cada miembro es vital.</p>
+            <span class="card-ref">1 Co 12 · Ro 12:4-5</span>
+          </article>
+
+          <article class="topic-card fade-up delay-3" data-target="remanente" tabindex="0" role="button" aria-label="Ir a Iglesia Remanente">
+            <div class="card-icon">🔔</div>
+            <h3>Iglesia Remanente</h3>
+            <p>El pueblo profético que guarda los mandamientos en el tiempo del fin.</p>
+            <span class="card-ref">Ap 12:17 · Ap 14:12</span>
+          </article>
+
+          <article class="topic-card fade-up delay-4" data-target="mision" tabindex="0" role="button" aria-label="Ir a Misión de la Iglesia">
+            <div class="card-icon">🌍</div>
+            <h3>Misión de la Iglesia</h3>
+            <p>La Gran Comisión y el mensaje de los tres ángeles al mundo.</p>
+            <span class="card-ref">Mat 28:19-20 · Ap 14:6-12</span>
+          </article>
+
+          <article class="topic-card fade-up delay-5" data-target="unidad" tabindex="0" role="button" aria-label="Ir a Unidad y Comunidad">
+            <div class="card-icon">🤝</div>
+            <h3>Unidad y Comunidad</h3>
+            <p>La unidad del Espíritu que sostiene a la comunidad de fe.</p>
+            <span class="card-ref">Ef 4:1-6 · Jn 17:20-23</span>
+          </article>
+
+          <article class="topic-card fade-up delay-6" data-target="creyente" tabindex="0" role="button" aria-label="Ir a El papel del creyente">
+            <div class="card-icon">🌱</div>
+            <h3>El Creyente en la Iglesia</h3>
+            <p>Tu lugar, dones y responsabilidad dentro del cuerpo de Cristo.</p>
+            <span class="card-ref">1 P 2:9 · Ef 4:16</span>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+         SECCIÓN 1: ¿QUÉ ES LA IGLESIA?
+    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+    <section id="que-es" class="page-section" aria-labelledby="que-es-title" hidden>
+      <div class="section-inner">
+
+        <header class="section-header">
+          <div class="section-number fade-up">01</div>
+          <h2 id="que-es-title" class="section-title fade-up">¿Qué es la <em>Iglesia</em>?</h2>
+          <p class="section-lead fade-up">
+            La palabra griega <strong>ekklesia</strong> (ἐκκλησία) significa "los llamados afuera" — 
+            no es un edificio ni una institución religiosa humana, sino el pueblo redimido convocado por Dios.
+          </p>
+        </header>
+
+        <!-- Contenido doctrinal -->
+        <div class="content-grid">
+          <div class="content-main">
+
+            <div class="doctrine-block fade-up">
+              <h3>La Iglesia: visible e invisible</h3>
+              <p>
+                La Biblia presenta dos dimensiones de la Iglesia. La <strong>Iglesia universal invisible</strong> 
+                comprende a todos los verdaderos creyentes de todos los tiempos y lugares — aquellos cuyos 
+                nombres están escritos en el libro de la vida del Cordero (Ap 21:27). La 
+                <strong>Iglesia visible local</strong> es la congregación concreta de creyentes que se reúnen 
+                para adorar, crecer y servir juntos.
+              </p>
+              <p>
+                Esta distinción es crucial: pertenecer formalmente a una iglesia local no garantiza 
+                la salvación, pero el creyente genuino desea reunirse con otros (He 10:25). 
+                Dios mismo construye su Iglesia sobre el fundamento de la revelación de Cristo.
+              </p>
+            </div>
+
+            <!-- Bloque de versículos -->
+            <div class="verse-panel fade-up">
+              <div class="verse-panel-header">
+                <span class="verse-icon" aria-hidden="true">📖</span>
+                Fundamento Bíblico
+              </div>
+
+              <div class="verse-item">
+                <div class="verse-ref">Mateo 16:18</div>
+                <blockquote class="verse-text">
+                  "Y yo también te digo, que tú eres Pedro, y sobre esta roca edificaré mi iglesia; 
+                  y las puertas del Hades no prevalecerán contra ella."
+                </blockquote>
+                <p class="verse-commentary">
+                  Jesús declara que <em>Él mismo</em> edificará su Iglesia — no Pedro como individuo, 
+                  sino sobre la confesión de fe de que Jesús es "el Cristo, el Hijo del Dios viviente" (v.16). 
+                  La Iglesia es obra de Cristo, no de los hombres.
+                </p>
+              </div>
+
+              <div class="verse-item">
+                <div class="verse-ref">Efesios 2:19-22</div>
+                <blockquote class="verse-text">
+                  "Así que ya no sois extranjeros ni advenedizos, sino conciudadanos de los santos, 
+                  y miembros de la familia de Dios, edificados sobre el fundamento de los apóstoles 
+                  y profetas, siendo la principal piedra del ángulo Jesucristo mismo."
+                </blockquote>
+                <p class="verse-commentary">
+                  Pablo describe la Iglesia con tres imágenes poderosas: una <em>ciudad</em> (ciudadanía), 
+                  una <em>familia</em> (hogar de Dios), y un <em>templo</em> (morada del Espíritu). 
+                  Cristo es la piedra angular que da coherencia y estabilidad al edificio.
+                </p>
+              </div>
+
+              <div class="verse-item">
+                <div class="verse-ref">Hechos 2:47</div>
+                <blockquote class="verse-text">
+                  "Y el Señor añadía cada día a la iglesia los que habían de ser salvos."
+                </blockquote>
+                <p class="verse-commentary">
+                  La Iglesia apostólica nació en Pentecostés y creció por acción del Espíritu Santo. 
+                  Es el Señor quien añade miembros — el evangelismo es el canal, la salvación es la obra divina.
+                </p>
+              </div>
+            </div>
+
+            <!-- Perspectiva adventista -->
+            <div class="adventist-box fade-up">
+              <div class="adventist-box-label">Perspectiva Adventista</div>
+              <p>
+                La Iglesia Adventista del Séptimo Día se entiende a sí misma como parte del 
+                <strong>movimiento de la Reforma protestante</strong> y como el cumplimiento de 
+                las profecías de Apocalipsis 14. Cree en la unidad de la Iglesia universal bajo 
+                la Biblia como única regla de fe y práctica (<em>Sola Scriptura</em>), y reconoce 
+                que la organización eclesiástica es un medio — no un fin — para cumplir la misión de Dios.
+              </p>
+            </div>
+          </div>
+
+          <!-- Barra lateral -->
+          <aside class="content-sidebar">
+            <div class="sidebar-card fade-up">
+              <h4>Términos Clave</h4>
+              <dl class="terms-list">
+                <dt>Ekklesia (ἐκκλησία)</dt>
+                <dd>Los "llamados afuera" o convocados. Término griego para Iglesia.</dd>
+                <dt>Qahal (קָהָל)</dt>
+                <dd>Asamblea o congregación en el Antiguo Testamento (Dt 9:10).</dd>
+                <dt>Piedra angular</dt>
+                <dd>Jesucristo como fundamento que da forma a toda la estructura.</dd>
+              </dl>
+            </div>
+            <div class="sidebar-card fade-up delay-2">
+              <h4>Para meditar</h4>
+              <p class="italic-quote">"La Iglesia no tiene una misión; la Iglesia es una misión."</p>
+              <p class="sidebar-note">— Principio teológico reformado</p>
+            </div>
+          </aside>
+        </div>
+
+        <!-- Aplicación práctica -->
+        <div class="application-block fade-up">
+          <div class="application-icon" aria-hidden="true">🌱</div>
+          <div class="application-content">
+            <h3>¿Cómo aplico esto en mi vida?</h3>
+            <ul class="application-list">
+              <li>Reflexiona: ¿Eres parte de una comunidad de fe local? ¿Por qué importa la participación activa?</li>
+              <li>Comprométete con la vida de tu iglesia local: el culto, el estudio bíblico, el servicio.</li>
+              <li>Recuerda que la Iglesia no es perfecta porque está compuesta de personas imperfectas — y tú eres parte de ella.</li>
+            </ul>
+            <div class="reflection-prompt">
+              <span class="reflection-icon" aria-hidden="true">💭</span>
+              <strong>Reflexión personal:</strong> ¿Qué significa para ti pertenecer al pueblo llamado por Dios? 
+              ¿Cómo vives esa identidad fuera del templo?
+            </div>
+          </div>
+        </div>
+
+        <!-- Quiz de sección -->
+        <div class="section-quiz fade-up" id="quiz-que-es">
+          <div class="quiz-header">
+            <span class="quiz-icon" aria-hidden="true">🧩</span>
+            <h3>Verifica tu comprensión</h3>
+          </div>
+          <div class="quiz-question-mini">
+            <p class="q-text">¿Qué significa la palabra griega <em>ekklesia</em>?</p>
+            <div class="q-options">
+              <button class="q-opt" data-correct="false">Un templo sagrado</button>
+              <button class="q-opt" data-correct="true">Los llamados afuera / convocados</button>
+              <button class="q-opt" data-correct="false">La jerarquía religiosa</button>
+            </div>
+            <div class="q-feedback" hidden></div>
+          </div>
+        </div>
+
+        <!-- Navegación entre secciones -->
+        <nav class="section-nav" aria-label="Avanzar sección">
+          <button class="btn btn-prev" data-target="inicio">← Inicio</button>
+          <button class="btn btn-next" data-target="cuerpo">Cuerpo de Cristo →</button>
+        </nav>
+
+      </div>
+    </section>
+
+    <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+         SECCIÓN 2: CUERPO DE CRISTO
+    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+    <section id="cuerpo" class="page-section" aria-labelledby="cuerpo-title" hidden>
+      <div class="section-inner">
+
+        <header class="section-header">
+          <div class="section-number fade-up">02</div>
+          <h2 id="cuerpo-title" class="section-title fade-up">La Iglesia como <em>Cuerpo de Cristo</em></h2>
+          <p class="section-lead fade-up">
+            Una de las metáforas más ricas del Nuevo Testamento: la Iglesia es un organismo vivo 
+            donde Cristo es la cabeza y cada creyente es un miembro con función esencial.
+          </p>
+        </header>
+
+        <div class="content-grid">
+          <div class="content-main">
+
+            <div class="doctrine-block fade-up">
+              <h3>Un organismo, no una organización</h3>
+              <p>
+                Pablo desarrolla con detalle en 1 Corintios 12 la imagen del cuerpo humano para 
+                describir la Iglesia. Al igual que el cuerpo tiene muchos miembros con funciones 
+                diferentes pero todos forman una unidad, así también la Iglesia: <strong>diversidad 
+                de dones, unidad de propósito</strong>.
+              </p>
+              <p>
+                Esta enseñanza combate dos errores comunes: el <em>individualismo espiritual</em> 
+                (creer que no necesito a la comunidad) y el <em>uniformismo eclesiástico</em> 
+                (creer que todos deben ser iguales). Dios distribuye dones soberanamente para 
+                que el cuerpo funcione de forma completa.
+              </p>
+            </div>
+
+            <div class="verse-panel fade-up">
+              <div class="verse-panel-header">
+                <span class="verse-icon" aria-hidden="true">📖</span>
+                Fundamento Bíblico
+              </div>
+
+              <div class="verse-item">
+                <div class="verse-ref">1 Corintios 12:12-13, 27</div>
+                <blockquote class="verse-text">
+                  "Porque así como el cuerpo es uno, y tiene muchos miembros, pero todos los 
+                  miembros del cuerpo, siendo muchos, son un solo cuerpo, así también Cristo... 
+                  Vosotros, pues, sois el cuerpo de Cristo, y miembros cada uno en particular."
+                </blockquote>
+                <p class="verse-commentary">
+                  La analogía es cristocéntrica: no es el cuerpo de la iglesia, sino el 
+                  <em>cuerpo de Cristo</em>. Él es la cabeza que dirige, nutre y sostiene cada 
+                  miembro. La diversidad de dones no divide sino enriquece al cuerpo.
+                </p>
+              </div>
+
+              <div class="verse-item">
+                <div class="verse-ref">Romanos 12:4-5</div>
+                <blockquote class="verse-text">
+                  "Porque de la manera que en un cuerpo tenemos muchos miembros, pero no todos 
+                  los miembros tienen la misma función, así nosotros, siendo muchos, somos un 
+                  cuerpo en Cristo, y todos miembros los unos de los otros."
+                </blockquote>
+                <p class="verse-commentary">
+                  Pablo aplica esto con urgencia práctica: "miembros los unos de los otros" 
+                  implica interdependencia. Mi bienestar espiritual está ligado al de mis 
+                  hermanos. Nadie puede decir "no te necesito" (1 Co 12:21).
+                </p>
+              </div>
+
+              <div class="verse-item">
+                <div class="verse-ref">Efesios 4:15-16</div>
+                <blockquote class="verse-text">
+                  "Sino que siguiendo la verdad en amor, crezcamos en todo en aquel que es 
+                  la cabeza, esto es, Cristo, de quien todo el cuerpo, bien concertado y unido 
+                  entre sí por todas las coyunturas que se ayudan mutuamente, según la actividad 
+                  propia de cada miembro, recibe su crecimiento."
+                </blockquote>
+                <p class="verse-commentary">
+                  El crecimiento del cuerpo ocurre cuando cada parte funciona <em>en su lugar</em>. 
+                  Cristo es la fuente del crecimiento; la actividad de cada miembro es el canal. 
+                  Inactividad espiritual debilita todo el cuerpo.
+                </p>
+              </div>
+            </div>
+
+            <!-- Lista de dones espirituales -->
+            <div class="gifts-grid fade-up">
+              <h3>Dones espirituales en la Iglesia</h3>
+              <p class="gifts-intro">El Espíritu distribuye dones soberanamente para edificar el cuerpo (1 Co 12:7-11; Ef 4:11-12):</p>
+              <div class="gifts-list">
+                <div class="gift-item"><span>🗣️</span> Profecía</div>
+                <div class="gift-item"><span>🌿</span> Enseñanza</div>
+                <div class="gift-item"><span>🤲</span> Servicio</div>
+                <div class="gift-item"><span>💊</span> Sanidades</div>
+                <div class="gift-item"><span>📢</span> Evangelismo</div>
+                <div class="gift-item"><span>🛡️</span> Fe</div>
+                <div class="gift-item"><span>🧭</span> Administración</div>
+                <div class="gift-item"><span>❤️</span> Misericordia</div>
+              </div>
+            </div>
+
+            <div class="adventist-box fade-up">
+              <div class="adventist-box-label">Perspectiva Adventista</div>
+              <p>
+                La IASD cree que el don de <strong>profecía</strong> fue activo en Elena G. de White, 
+                cofundadora del movimiento adventista, como cumplimiento de Joel 2:28-29 y Ap 12:17. 
+                Sus escritos son considerados una fuente de consejo espiritual y norma de vida, siempre 
+                subordinados a la Biblia como regla suprema. El don de profecía es una de las señales 
+                identificadoras de la iglesia remanente.
+              </p>
+            </div>
+          </div>
+
+          <aside class="content-sidebar">
+            <div class="sidebar-card fade-up body-diagram-card">
+              <h4>Reflexión Visual</h4>
+              <div class="body-diagram-v2" role="img" aria-label="Diagrama del cuerpo de Cristo">
+
+                <!-- Cabeza -->
+                <div class="bd-head-wrap">
+                  <div class="bd-head">
+                    <span class="bd-head-icon" aria-hidden="true">✦</span>
+                    <span class="bd-head-label">Cristo</span>
+                    <small class="bd-head-sub">La Cabeza</small>
+                  </div>
+                  <div class="bd-connector-line" aria-hidden="true"></div>
+                </div>
+
+                <!-- Nodo central: Cuerpo -->
+                <div class="bd-body-node">
+                  <span class="bd-body-label">Cuerpo de Cristo</span>
+                </div>
+
+                <div class="bd-branches-wrap" aria-hidden="true">
+                  <div class="bd-branch-line bd-branch-left"></div>
+                  <div class="bd-branch-line bd-branch-right"></div>
+                </div>
+
+                <!-- Miembros: dos columnas -->
+                <div class="bd-members-grid">
+                  <div class="bd-member" style="--delay: 0s">
+                    <span class="bd-member-dot" aria-hidden="true"></span>
+                    <span>Profetas</span>
+                  </div>
+                  <div class="bd-member" style="--delay: 0.08s">
+                    <span class="bd-member-dot" aria-hidden="true"></span>
+                    <span>Maestros</span>
+                  </div>
+                  <div class="bd-member" style="--delay: 0.16s">
+                    <span class="bd-member-dot" aria-hidden="true"></span>
+                    <span>Evangelistas</span>
+                  </div>
+                  <div class="bd-member" style="--delay: 0.24s">
+                    <span class="bd-member-dot" aria-hidden="true"></span>
+                    <span>Pastores</span>
+                  </div>
+                  <div class="bd-member" style="--delay: 0.32s">
+                    <span class="bd-member-dot" aria-hidden="true"></span>
+                    <span>Diáconos</span>
+                  </div>
+                  <div class="bd-member bd-member--full" style="--delay: 0.4s">
+                    <span class="bd-member-dot bd-member-dot--gold" aria-hidden="true"></span>
+                    <span>Todos los creyentes</span>
+                  </div>
+                </div>
+
+                <!-- Pie del diagrama -->
+                <div class="bd-footer-ref">1 Co 12:12-27 · Ef 4:15-16</div>
+              </div>
+            </div>
+
+            <div class="sidebar-card fade-up delay-2 dones-card">
+              <div class="dones-card-icon" aria-hidden="true">🕊️</div>
+              <h4>¿Conoces tus dones?</h4>
+              <p class="sidebar-note">La Biblia enseña que todo creyente recibe dones del Espíritu para servir (1 Co 12:7). ¿Has identificado los tuyos?</p>
+              <div class="dones-pulse" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <div class="application-block fade-up">
+          <div class="application-icon" aria-hidden="true">🫀</div>
+          <div class="application-content">
+            <h3>¿Cómo aplico esto en mi vida?</h3>
+            <ul class="application-list">
+              <li>Identifica tus dones espirituales y úsalos activamente en tu iglesia local.</li>
+              <li>Cuida tu relación con los demás miembros — su debilidad te afecta, y tu fortaleza les edifica.</li>
+              <li>Evita el individualismo: la vida cristiana plena se vive en comunidad.</li>
+            </ul>
+            <div class="reflection-prompt">
+              <span class="reflection-icon" aria-hidden="true">💭</span>
+              <strong>Reflexión personal:</strong> ¿Estás funcionando activamente en el cuerpo de Cristo, 
+              o eres un "miembro inactivo"? ¿Qué cambiaría si tomases tu lugar?
+            </div>
+          </div>
+        </div>
+
+        <div class="section-quiz fade-up" id="quiz-cuerpo">
+          <div class="quiz-header">
+            <span class="quiz-icon" aria-hidden="true">🧩</span>
+            <h3>Verifica tu comprensión</h3>
+          </div>
+          <div class="quiz-question-mini">
+            <p class="q-text">Según 1 Corintios 12, ¿quién es la "cabeza" del cuerpo de la Iglesia?</p>
+            <div class="q-options">
+              <button class="q-opt" data-correct="false">El pastor de la congregación</button>
+              <button class="q-opt" data-correct="false">El apóstol Pablo</button>
+              <button class="q-opt" data-correct="true">Jesucristo</button>
+            </div>
+            <div class="q-feedback" hidden></div>
+          </div>
+        </div>
+
+        <nav class="section-nav" aria-label="Avanzar sección">
+          <button class="btn btn-prev" data-target="que-es">← ¿Qué es la Iglesia?</button>
+          <button class="btn btn-next" data-target="remanente">Iglesia Remanente →</button>
+        </nav>
+      </div>
+    </section>
+
+    <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+         SECCIÓN 3: IGLESIA REMANENTE
+    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+    <section id="remanente" class="page-section" aria-labelledby="remanente-title" hidden>
+      <div class="section-inner">
+
+        <header class="section-header">
+          <div class="section-number fade-up">03</div>
+          <h2 id="remanente-title" class="section-title fade-up">La Iglesia <em>Remanente</em></h2>
+          <p class="section-lead fade-up">
+            La Biblia describe un pueblo fiel en los últimos días — el remanente — que guarda los 
+            mandamientos de Dios y tiene el testimonio de Jesucristo. Una doctrina profundamente bíblica 
+            con implicaciones proféticas.
+          </p>
+        </header>
+
+        <div class="content-grid">
+          <div class="content-main">
+
+            <div class="doctrine-block fade-up">
+              <h3>El concepto bíblico del remanente</h3>
+              <p>
+                A lo largo de la historia bíblica, Dios siempre preservó un <em>remanente fiel</em> 
+                en medio de la apostasía general. En el Antiguo Testamento: los 7,000 que no doblaron 
+                la rodilla ante Baal (1 R 19:18), el Israel fiel en el exilio babilónico. 
+                En el Nuevo Testamento: la comunidad apostólica que resistió la presión imperial romana.
+              </p>
+              <p>
+                En el contexto profético de Apocalipsis, el "remanente" es la iglesia del tiempo del fin — 
+                aquella que surge después del período de persecución de los 1260 días proféticos 
+                (Ap 12:6,14), caracterizada por dos marcas distintivas inconfundibles: guardar los 
+                <strong>mandamientos de Dios</strong> (incluyendo el cuarto mandamiento) y tener 
+                el <strong>testimonio de Jesucristo</strong> (el espíritu de profecía, Ap 19:10).
+              </p>
+            </div>
+
+            <div class="verse-panel fade-up">
+              <div class="verse-panel-header">
+                <span class="verse-icon" aria-hidden="true">📖</span>
+                Fundamento Bíblico
+              </div>
+
+              <div class="verse-item">
+                <div class="verse-ref">Apocalipsis 12:17</div>
+                <blockquote class="verse-text">
+                  "Entonces el dragón se llenó de ira contra la mujer; y se fue a hacer guerra 
+                  contra el resto de la descendencia de ella, los que guardan los mandamientos 
+                  de Dios y tienen el testimonio de Jesucristo."
+                </blockquote>
+                <p class="verse-commentary">
+                  La "mujer" representa a la Iglesia pura (cf. Jer 6:2; Ef 5:27). El "dragón" es Satanás 
+                  que usa poderes políticos y religiosos apóstatas. El "resto" (remanente) es perseguido 
+                  precisamente por su fidelidad bíblica — incluyendo la observancia del sábado.
+                </p>
+              </div>
+
+              <div class="verse-item">
+                <div class="verse-ref">Apocalipsis 14:12</div>
+                <blockquote class="verse-text">
+                  "Aquí está la paciencia de los santos, los que guardan los mandamientos de Dios 
+                  y la fe de Jesús."
+                </blockquote>
+                <p class="verse-commentary">
+                  Después del mensaje solemne de los tres ángeles (Ap 14:6-11), esta es la descripción 
+                  del pueblo que responde al llamado: fidelidad a los mandamientos y fe en Jesús. 
+                  No legalismo, sino amor obediente (Jn 14:15).
+                </p>
+              </div>
+
+              <div class="verse-item">
+                <div class="verse-ref">Apocalipsis 19:10</div>
+                <blockquote class="verse-text">
+                  "...el testimonio de Jesús es el espíritu de la profecía."
+                </blockquote>
+                <p class="verse-commentary">
+                  El "testimonio de Jesucristo" que caracteriza al remanente se identifica como 
+                  el "espíritu de profecía" — el don profético activo en la iglesia remanente. 
+                  Los adventistas ven esto cumplido en el ministerio de Elena G. de White.
+                </p>
+              </div>
+            </div>
+
+            <div class="timeline-block fade-up">
+              <h3>Línea profética del remanente</h3>
+              <div class="prophecy-timeline">
+                <div class="timeline-item">
+                  <div class="tl-dot"></div>
+                  <div class="tl-content">
+                    <strong>Ap 12:1-6</strong>
+                    <p>La mujer (Iglesia) y el dragón (Satanás). Nacimiento de Cristo, intento de destruirle.</p>
+                  </div>
+                </div>
+                <div class="timeline-item">
+                  <div class="tl-dot"></div>
+                  <div class="tl-content">
+                    <strong>Ap 12:6,14 — 538-1798 d.C.</strong>
+                    <p>1260 años proféticos de persecución (un día = un año, Nm 14:34). La iglesia fiel en el desierto.</p>
+                  </div>
+                </div>
+                <div class="timeline-item">
+                  <div class="tl-dot active"></div>
+                  <div class="tl-content">
+                    <strong>Ap 12:17 — Post 1798</strong>
+                    <p>El remanente surge: guarda mandamientos + testimonio de Jesús. La IASD como movimiento profético.</p>
+                  </div>
+                </div>
+                <div class="timeline-item">
+                  <div class="tl-dot"></div>
+                  <div class="tl-content">
+                    <strong>Ap 14:6-12 — Hoy</strong>
+                    <p>Los tres mensajes angelicales al mundo entero: el evangelio eterno, la caída de Babilonia, la advertencia de la marca.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="adventist-box fade-up">
+              <div class="adventist-box-label">Perspectiva Adventista</div>
+              <p>
+                La IASD se identifica con la iglesia remanente de Apocalipsis 12:17, no por orgullo 
+                institucional, sino por la confluencia de sus características doctrinales: observancia 
+                del <strong>sábado del séptimo día</strong> (cuarto mandamiento), el don de profecía 
+                activo en Elena G. de White, el mensaje de los tres ángeles como misión global, 
+                y el llamado a salir de la "Babilonia" religiosa (Ap 18:4). Este auto-entendimiento 
+                es siempre sometido a la Biblia para su verificación.
+              </p>
+            </div>
+          </div>
+
+          <aside class="content-sidebar">
+            <div class="sidebar-card fade-up">
+              <h4>Marcas del Remanente</h4>
+              <ul class="marks-list">
+                <li>✅ Guardan los mandamientos de Dios (incluyendo el sábado)</li>
+                <li>✅ Tienen el testimonio de Jesús (don de profecía)</li>
+                <li>✅ Proclaman el mensaje de los 3 ángeles</li>
+                <li>✅ Reciben el sello de Dios, no la marca de la bestia</li>
+              </ul>
+            </div>
+            <div class="sidebar-card fade-up delay-2">
+              <h4>Isaías 1:9</h4>
+              <p class="italic-quote">"Si Jehová de los ejércitos no nos hubiera dejado un pequeño remanente, como Sodoma fuéramos."</p>
+            </div>
+          </aside>
+        </div>
+
+        <div class="application-block fade-up">
+          <div class="application-icon" aria-hidden="true">🔔</div>
+          <div class="application-content">
+            <h3>¿Cómo aplico esto en mi vida?</h3>
+            <ul class="application-list">
+              <li>Estudia las profecías de Apocalipsis 12 y 14 con la Biblia abierta — son un mapa del tiempo del fin.</li>
+              <li>Evalúa tu fidelidad a los mandamientos de Dios como expresión de amor, no de legalismo.</li>
+              <li>Participa activamente en compartir el mensaje de los tres ángeles con tu comunidad.</li>
+            </ul>
+            <div class="reflection-prompt">
+              <span class="reflection-icon" aria-hidden="true">💭</span>
+              <strong>Reflexión personal:</strong> ¿Las características del remanente bíblico describen 
+              tu vida y tu iglesia? ¿Qué áreas necesitan mayor coherencia?
+            </div>
+          </div>
+        </div>
+
+        <div class="section-quiz fade-up" id="quiz-remanente">
+          <div class="quiz-header">
+            <span class="quiz-icon" aria-hidden="true">🧩</span>
+            <h3>Verifica tu comprensión</h3>
+          </div>
+          <div class="quiz-question-mini">
+            <p class="q-text">Según Apocalipsis 12:17, ¿cuáles son las dos marcas del remanente?</p>
+            <div class="q-options">
+              <button class="q-opt" data-correct="false">Fe en la iglesia y obediencia al pastor</button>
+              <button class="q-opt" data-correct="true">Guardar los mandamientos de Dios y tener el testimonio de Jesucristo</button>
+              <button class="q-opt" data-correct="false">Bautismo y la cena del Señor solamente</button>
+            </div>
+            <div class="q-feedback" hidden></div>
+          </div>
+        </div>
+
+        <nav class="section-nav" aria-label="Avanzar sección">
+          <button class="btn btn-prev" data-target="cuerpo">← Cuerpo de Cristo</button>
+          <button class="btn btn-next" data-target="mision">Misión de la Iglesia →</button>
+        </nav>
+      </div>
+    </section>
+
+    <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+         SECCIÓN 4: MISIÓN DE LA IGLESIA
+    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+    <section id="mision" class="page-section" aria-labelledby="mision-title" hidden>
+      <div class="section-inner">
+
+        <header class="section-header">
+          <div class="section-number fade-up">04</div>
+          <h2 id="mision-title" class="section-title fade-up">La Misión de <em>la Iglesia</em></h2>
+          <p class="section-lead fade-up">
+            La Iglesia no existe para sí misma. Ha sido enviada al mundo con un mandato claro, 
+            urgente y bíblicamente fundamentado: predicar el evangelio eterno a toda nación, tribu, lengua y pueblo.
+          </p>
+        </header>
+
+        <div class="content-grid">
+          <div class="content-main">
+
+            <div class="doctrine-block fade-up">
+              <h3>La Gran Comisión: mandato fundacional</h3>
+              <p>
+                Antes de su ascensión, Jesús entregó a su Iglesia un mandato irrevocable conocido como 
+                la <strong>Gran Comisión</strong>. No es una sugerencia sino un imperativo directo del 
+                Señor que define la razón de existencia de la comunidad cristiana en el mundo.
+              </p>
+              <p>
+                La misión adventista añade urgencia escatológica: el triple mensaje angélico de 
+                Apocalipsis 14:6-12 es la forma específica en que la iglesia remanente cumple 
+                la Gran Comisión en el tiempo del fin, llamando al mundo a adorar al Creador, 
+                abandonar los sistemas religiosos apóstatas, y prepararse para el juicio.
+              </p>
+            </div>
+
+            <div class="verse-panel fade-up">
+              <div class="verse-panel-header">
+                <span class="verse-icon" aria-hidden="true">📖</span>
+                Fundamento Bíblico
+              </div>
+
+              <div class="verse-item">
+                <div class="verse-ref">Mateo 28:19-20</div>
+                <blockquote class="verse-text">
+                  "Por tanto, id, y haced discípulos a todas las naciones, bautizándolos en el 
+                  nombre del Padre, y del Hijo, y del Espíritu Santo; enseñándoles que guarden 
+                  todas las cosas que os he mandado; y he aquí yo estoy con vosotros todos los días, 
+                  hasta el fin del mundo."
+                </blockquote>
+                <p class="verse-commentary">
+                  El mandato tiene cuatro dimensiones: <em>ir</em> (movilidad), <em>hacer discípulos</em> 
+                  (objetivo central), <em>bautizar</em> (incorporación a la comunidad), <em>enseñar</em> 
+                  (formación continua). La promesa de la presencia de Cristo da poder para cumplirla.
+                </p>
+              </div>
+
+              <div class="verse-item">
+                <div class="verse-ref">Apocalipsis 14:6-7</div>
+                <blockquote class="verse-text">
+                  "Vi volar por en medio del cielo a otro ángel, que tenía el evangelio eterno para 
+                  predicarlo a los moradores de la tierra, a toda nación, tribu, lengua y pueblo, 
+                  diciendo a gran voz: Temed a Dios, y dadle gloria, porque la hora de su juicio 
+                  ha llegado; y adorad a aquel que hizo el cielo y la tierra..."
+                </blockquote>
+                <p class="verse-commentary">
+                  El <strong>Primer Ángel</strong> proclama el evangelio eterno con énfasis en 
+                  el juicio presente y el llamado a adorar al Creador. Esto incluye implícitamente 
+                  el sábado (Ex 20:8-11) como memorial de la creación y sello del Creador.
+                </p>
+              </div>
+
+              <div class="verse-item">
+                <div class="verse-ref">Hechos 1:8</div>
+                <blockquote class="verse-text">
+                  "Pero recibiréis poder, cuando haya venido sobre vosotros el Espíritu Santo, 
+                  y me seréis testigos en Jerusalén, en toda Judea, en Samaria, y hasta lo 
+                  último de la tierra."
+                </blockquote>
+                <p class="verse-commentary">
+                  El poder para la misión no viene de estrategias humanas sino del Espíritu Santo. 
+                  La iglesia primitiva cumplió este mandato comenzando localmente y expandiéndose 
+                  globalmente — modelo para la misión adventista actual.
+                </p>
+              </div>
+            </div>
+
+            <!-- Los tres mensajes -->
+            <div class="three-angels fade-up">
+              <h3>Los Tres Mensajes Angélicos (Ap 14:6-12)</h3>
+              <div class="angels-grid">
+                <div class="angel-card">
+                  <div class="angel-number">1er</div>
+                  <div class="angel-content">
+                    <h4>Evangelio Eterno</h4>
+                    <p>Predicar el evangelio a toda criatura. Llamado a temer a Dios, glorificarle y adorar al Creador.</p>
+                    <span class="angel-verse">Ap 14:6-7</span>
+                  </div>
+                </div>
+                <div class="angel-card">
+                  <div class="angel-number">2do</div>
+                  <div class="angel-content">
+                    <h4>Caída de Babilonia</h4>
+                    <p>Anuncio de la caída del sistema religioso apóstata que da a beber su vino de error.</p>
+                    <span class="angel-verse">Ap 14:8</span>
+                  </div>
+                </div>
+                <div class="angel-card">
+                  <div class="angel-number">3er</div>
+                  <div class="angel-content">
+                    <h4>Advertencia Final</h4>
+                    <p>Solemne advertencia contra la marca de la bestia. Llamado a perseverar guardando los mandamientos.</p>
+                    <span class="angel-verse">Ap 14:9-12</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="adventist-box fade-up">
+              <div class="adventist-box-label">Perspectiva Adventista</div>
+              <p>
+                La IASD es la denominación protestante con mayor presencia geográfica del mundo 
+                (más de 160 países), motivada por la convicción de que el mensaje de los tres ángeles 
+                es el <em>evangelio eterno en su forma final</em> para la humanidad antes del regreso 
+                de Cristo. Esta urgencia misional explica su enorme red de iglesias, colegios, 
+                hospitales y medios de comunicación globales.
+              </p>
+            </div>
+          </div>
+
+          <aside class="content-sidebar">
+            <div class="sidebar-card fade-up">
+              <h4>La Misión en Cifras</h4>
+              <div class="mission-stats">
+                <div class="ms-item"><span class="ms-num">22M+</span><span class="ms-label">miembros globales</span></div>
+                <div class="ms-item"><span class="ms-num">160+</span><span class="ms-label">países presentes</span></div>
+                <div class="ms-item"><span class="ms-num">8,000+</span><span class="ms-label">escuelas y colegios</span></div>
+                <div class="ms-item"><span class="ms-num">900+</span><span class="ms-label">hospitales y clínicas</span></div>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <div class="application-block fade-up">
+          <div class="application-icon" aria-hidden="true">🌍</div>
+          <div class="application-content">
+            <h3>¿Cómo aplico esto en mi vida?</h3>
+            <ul class="application-list">
+              <li>La misión comienza en tu "Jerusalén": tu familia, vecinos, lugar de trabajo.</li>
+              <li>Comparte el evangelio con humildad, amor y evidencia bíblica — no debate, sino testimonio.</li>
+              <li>Apoya con tus diezmos y ofrendas la obra misionera de tu iglesia local y global.</li>
+            </ul>
+            <div class="reflection-prompt">
+              <span class="reflection-icon" aria-hidden="true">💭</span>
+              <strong>Reflexión personal:</strong> ¿Cuándo fue la última vez que compartiste activamente 
+              el evangelio con alguien? ¿Qué te detiene y cómo puedes superar esa barrera?
+            </div>
+          </div>
+        </div>
+
+        <div class="section-quiz fade-up" id="quiz-mision">
+          <div class="quiz-header">
+            <span class="quiz-icon" aria-hidden="true">🧩</span>
+            <h3>Verifica tu comprensión</h3>
+          </div>
+          <div class="quiz-question-mini">
+            <p class="q-text">¿Cuántos mensajes angélicos describe Apocalipsis 14 como la misión del tiempo del fin?</p>
+            <div class="q-options">
+              <button class="q-opt" data-correct="false">Dos mensajes</button>
+              <button class="q-opt" data-correct="true">Tres mensajes</button>
+              <button class="q-opt" data-correct="false">Siete mensajes</button>
+            </div>
+            <div class="q-feedback" hidden></div>
+          </div>
+        </div>
+
+        <nav class="section-nav" aria-label="Avanzar sección">
+          <button class="btn btn-prev" data-target="remanente">← Iglesia Remanente</button>
+          <button class="btn btn-next" data-target="unidad">Unidad y Comunidad →</button>
+        </nav>
+      </div>
+    </section>
+
+    <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+         SECCIÓN 5: UNIDAD Y COMUNIDAD
+    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+    <section id="unidad" class="page-section" aria-labelledby="unidad-title" hidden>
+      <div class="section-inner">
+
+        <header class="section-header">
+          <div class="section-number fade-up">05</div>
+          <h2 id="unidad-title" class="section-title fade-up">Unidad y <em>Comunidad</em></h2>
+          <p class="section-lead fade-up">
+            La unidad de la Iglesia no es uniformidad humana ni acuerdo institucional — es un 
+            don del Espíritu Santo que refleja la unidad del mismo Dios trino.
+          </p>
+        </header>
+
+        <div class="content-grid">
+          <div class="content-main">
+
+            <div class="doctrine-block fade-up">
+              <h3>Unidad: fundamento divino, expresión humana</h3>
+              <p>
+                Pablo urge a "guardar la unidad del Espíritu" (Ef 4:3) — no <em>crear</em> la unidad, 
+                sino <em>preservar</em> lo que el Espíritu ya ha establecido. La unidad ya existe 
+                en la realidad espiritual; la tarea de la Iglesia es manifestarla en la práctica.
+              </p>
+              <p>
+                Esta unidad no elimina la diversidad cultural, lingüística o de personalidad. 
+                La Iglesia primitiva unía judíos y gentiles, esclavos y libres, hombres y mujeres 
+                (Gá 3:28) bajo un mismo Señor. La diversidad, gestionada en el amor, 
+                enriquece al cuerpo.
+              </p>
+            </div>
+
+            <div class="verse-panel fade-up">
+              <div class="verse-panel-header">
+                <span class="verse-icon" aria-hidden="true">📖</span>
+                Fundamento Bíblico
+              </div>
+
+              <div class="verse-item">
+                <div class="verse-ref">Efesios 4:1-6</div>
+                <blockquote class="verse-text">
+                  "Yo pues, preso en el Señor, os ruego que andéis como es digno de la vocación 
+                  con que fuisteis llamados... solícitos en guardar la unidad del Espíritu en el 
+                  vínculo de la paz. Un cuerpo, y un Espíritu... un Señor, una fe, un bautismo, 
+                  un Dios y Padre de todos."
+                </blockquote>
+                <p class="verse-commentary">
+                  Siete veces aparece "un/una" en estos versículos — énfasis deliberado en la unidad 
+                  radical. El fundamento es <em>teológico</em> (un Dios), <em>cristológico</em> 
+                  (un Señor), <em>pneumatológico</em> (un Espíritu). La unidad de la Iglesia 
+                  refleja la unidad de la Trinidad.
+                </p>
+              </div>
+
+              <div class="verse-item">
+                <div class="verse-ref">Juan 17:20-23</div>
+                <blockquote class="verse-text">
+                  "Mas no ruego solamente por éstos, sino también por los que han de creer en mí 
+                  por la palabra de ellos, para que todos sean uno; como tú, oh Padre, en mí, 
+                  y yo en ti, que también ellos sean uno en nosotros; para que el mundo crea 
+                  que tú me enviaste."
+                </blockquote>
+                <p class="verse-commentary">
+                  Jesús ora por la unidad de su Iglesia usando el modelo más alto posible: 
+                  la unidad del Padre y el Hijo. Esta unidad tiene también una <em>función misionera</em>: 
+                  "para que el mundo crea" — la Iglesia unida es argumento evangelístico.
+                </p>
+              </div>
+
+              <div class="verse-item">
+                <div class="verse-ref">Hechos 2:44-47</div>
+                <blockquote class="verse-text">
+                  "Todos los que habían creído estaban juntos, y tenían en común todas las cosas... 
+                  partiendo el pan en las casas, comían juntos con alegría y sencillez de corazón, 
+                  alabando a Dios, y teniendo favor con todo el pueblo."
+                </blockquote>
+                <p class="verse-commentary">
+                  La comunidad pentecostal es el modelo neotestamentario: <em>koinonía</em> 
+                  (comunión), generosidad, adoración, mesa compartida. Esta comunidad auténtica 
+                  atrajo conversiones — el amor visible hace al evangelio creíble.
+                </p>
+              </div>
+            </div>
+
+            <div class="adventist-box fade-up">
+              <div class="adventist-box-label">Perspectiva Adventista</div>
+              <p>
+                La IASD reconoce el <strong>sábado</strong> como un elemento central de comunidad: 
+                el día de reposo es el tiempo semanal en que la familia de fe se reúne para adorar 
+                juntos, estudiar la Biblia, orar y fortalecer los lazos de hermandad. La observancia 
+                del sábado es, entre otras cosas, un acto de <em>unidad comunitaria</em> que vincula 
+                a la familia adventista global cada semana.
+              </p>
+            </div>
+          </div>
+
+          <aside class="content-sidebar">
+            <div class="sidebar-card fade-up">
+              <h4>Siete "Uno" de Efesios 4</h4>
+              <ol class="seven-ones">
+                <li>Un cuerpo</li>
+                <li>Un Espíritu</li>
+                <li>Una esperanza</li>
+                <li>Un Señor</li>
+                <li>Una fe</li>
+                <li>Un bautismo</li>
+                <li>Un Dios y Padre</li>
+              </ol>
+            </div>
+            <div class="sidebar-card fade-up delay-2">
+              <h4>Filipenses 2:2</h4>
+              <p class="italic-quote">"Completad mi gozo, sintiendo lo mismo, teniendo el mismo amor, unánimes, sintiendo una misma cosa."</p>
+            </div>
+          </aside>
+        </div>
+
+        <div class="application-block fade-up">
+          <div class="application-icon" aria-hidden="true">🤝</div>
+          <div class="application-content">
+            <h3>¿Cómo aplico esto en mi vida?</h3>
+            <ul class="application-list">
+              <li>Sé un agente de reconciliación en tu iglesia — resuelve conflictos con gracia y humildad.</li>
+              <li>Invita a nuevas personas a ser parte de tu comunidad de fe — la koinonía es evangelismo.</li>
+              <li>Practica la hospitalidad: comparte tu mesa, tu tiempo y tus recursos con otros creyentes.</li>
+            </ul>
+            <div class="reflection-prompt">
+              <span class="reflection-icon" aria-hidden="true">💭</span>
+              <strong>Reflexión personal:</strong> ¿Hay relaciones rotas con hermanos en tu iglesia 
+              que necesitas sanar? ¿Cómo puedes tomar el primer paso hoy?
+            </div>
+          </div>
+        </div>
+
+        <div class="section-quiz fade-up" id="quiz-unidad">
+          <div class="quiz-header">
+            <span class="quiz-icon" aria-hidden="true">🧩</span>
+            <h3>Verifica tu comprensión</h3>
+          </div>
+          <div class="quiz-question-mini">
+            <p class="q-text">Según Juan 17, ¿cuál es el modelo para la unidad de la Iglesia?</p>
+            <div class="q-options">
+              <button class="q-opt" data-correct="false">La unión de los apóstoles entre sí</button>
+              <button class="q-opt" data-correct="true">La unidad entre el Padre y el Hijo</button>
+              <button class="q-opt" data-correct="false">El acuerdo de la mayoría</button>
+            </div>
+            <div class="q-feedback" hidden></div>
+          </div>
+        </div>
+
+        <nav class="section-nav" aria-label="Avanzar sección">
+          <button class="btn btn-prev" data-target="mision">← Misión de la Iglesia</button>
+          <button class="btn btn-next" data-target="creyente">El Creyente →</button>
+        </nav>
+      </div>
+    </section>
+
+    <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+         SECCIÓN 6: EL CREYENTE EN LA IGLESIA
+    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+    <section id="creyente" class="page-section" aria-labelledby="creyente-title" hidden>
+      <div class="section-inner">
+
+        <header class="section-header">
+          <div class="section-number fade-up">06</div>
+          <h2 id="creyente-title" class="section-title fade-up">El papel del <em>Creyente</em></h2>
+          <p class="section-lead fade-up">
+            Cada miembro de la Iglesia es un sacerdote, testigo y administrador. 
+            No hay creyentes de segunda categoría en el reino de Dios.
+          </p>
+        </header>
+
+        <div class="content-grid">
+          <div class="content-main">
+
+            <div class="doctrine-block fade-up">
+              <h3>El sacerdocio de todos los creyentes</h3>
+              <p>
+                La Reforma protestante recuperó la verdad bíblica del <em>sacerdocio universal del creyente</em> 
+                (1 P 2:9). En el Antiguo Testamento, solo los sacerdotes levíticos podían acercarse directamente 
+                a Dios en el santuario. Cristo, como nuestro sumo sacerdote (He 4:14-16), abrió acceso directo 
+                a Dios para <em>todo</em> creyente. Ya no necesitamos intermediarios humanos.
+              </p>
+              <p>
+                Esto tiene implicaciones profundas: todo creyente puede y debe orar directamente, 
+                estudiar las Escrituras personalmente, compartir el evangelio sin esperar al pastor, 
+                y ejercer su ministerio según sus dones espirituales.
+              </p>
+            </div>
+
+            <div class="verse-panel fade-up">
+              <div class="verse-panel-header">
+                <span class="verse-icon" aria-hidden="true">📖</span>
+                Fundamento Bíblico
+              </div>
+
+              <div class="verse-item">
+                <div class="verse-ref">1 Pedro 2:9</div>
+                <blockquote class="verse-text">
+                  "Mas vosotros sois linaje escogido, real sacerdocio, nación santa, pueblo adquirido 
+                  por Dios, para que anunciéis las virtudes de aquel que os llamó de las tinieblas 
+                  a su luz admirable."
+                </blockquote>
+                <p class="verse-commentary">
+                  Pedro aplica a la Iglesia el lenguaje del pacto del Sinaí (Ex 19:5-6). 
+                  Los creyentes son: <em>linaje</em> (identidad), <em>sacerdotes</em> (acceso y ministerio), 
+                  <em>nación santa</em> (carácter separado), <em>pueblo adquirido</em> (pertenencia por redención). 
+                  El propósito: "anunciar las virtudes" — evangelismo como adoración.
+                </p>
+              </div>
+
+              <div class="verse-item">
+                <div class="verse-ref">Efesios 4:16</div>
+                <blockquote class="verse-text">
+                  "...según la actividad propia de cada miembro, recibe su crecimiento para ir 
+                  edificándose en amor."
+                </blockquote>
+                <p class="verse-commentary">
+                  El crecimiento de la Iglesia depende de que <em>cada miembro</em> funcione. 
+                  La pasividad de cualquier miembro frena el crecimiento del cuerpo entero. 
+                  Tu actividad espiritual tiene consecuencias colectivas.
+                </p>
+              </div>
+
+              <div class="verse-item">
+                <div class="verse-ref">Hebreos 10:24-25</div>
+                <blockquote class="verse-text">
+                  "Y considerémonos unos a otros para estimularnos al amor y a las buenas obras; 
+                  no dejando de congregarnos, como algunos tienen por costumbre, sino exhortándonos; 
+                  y tanto más, cuanto veis que aquel día se acerca."
+                </blockquote>
+                <p class="verse-commentary">
+                  Congregarse no es opcional. La urgencia crece en la medida en que el regreso 
+                  de Cristo se aproxima. La mutua "estimulación" es responsabilidad de cada creyente, 
+                  no solo del predicador desde el púlpito.
+                </p>
+              </div>
+            </div>
+
+            <!-- Responsabilidades del creyente -->
+            <div class="responsibilities-grid fade-up">
+              <h3>Responsabilidades del creyente en la Iglesia</h3>
+              <div class="resp-items">
+                <div class="resp-item">
+                  <span class="resp-icon">📖</span>
+                  <h4>Estudiar</h4>
+                  <p>Conocer la Biblia personalmente (2 Ti 2:15)</p>
+                </div>
+                <div class="resp-item">
+                  <span class="resp-icon">🙏</span>
+                  <h4>Orar</h4>
+                  <p>Interceder por la iglesia y el mundo (1 Ti 2:1)</p>
+                </div>
+                <div class="resp-item">
+                  <span class="resp-icon">💰</span>
+                  <h4>Diezmar</h4>
+                  <p>Sostener la obra de Dios (Ml 3:10)</p>
+                </div>
+                <div class="resp-item">
+                  <span class="resp-icon">🌱</span>
+                  <h4>Servir</h4>
+                  <p>Usar los dones para edificar (1 P 4:10)</p>
+                </div>
+                <div class="resp-item">
+                  <span class="resp-icon">📢</span>
+                  <h4>Testificar</h4>
+                  <p>Compartir el evangelio con otros (Hch 1:8)</p>
+                </div>
+                <div class="resp-item">
+                  <span class="resp-icon">❤️</span>
+                  <h4>Amar</h4>
+                  <p>Guardar el mandamiento nuevo de Jesús (Jn 13:34)</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="adventist-box fade-up">
+              <div class="adventist-box-label">Perspectiva Adventista</div>
+              <p>
+                La IASD practica el <strong>diezmo</strong> (10% de los ingresos) como acto de 
+                mayordomía fiel basado en Malaquías 3:10 y Números 18. El diezmo se destina 
+                principalmente a sostener el ministerio pastoral. Las <strong>ofrendas</strong> 
+                van a proyectos misioneros locales y globales. Esta práctica no es para "comprar" 
+                bendición, sino una respuesta de gratitud por la gracia recibida.
+              </p>
+            </div>
+          </div>
+
+          <aside class="content-sidebar">
+            <div class="sidebar-card fade-up">
+              <h4>Mi lugar en la Iglesia</h4>
+              <div class="checklist">
+                <label class="check-item"><input type="checkbox" id="c1"/> Asisto regularmente al culto</label>
+                <label class="check-item"><input type="checkbox" id="c2"/> Estudio la Biblia semanalmente</label>
+                <label class="check-item"><input type="checkbox" id="c3"/> Sirvo con mis dones</label>
+                <label class="check-item"><input type="checkbox" id="c4"/> Comparto el evangelio</label>
+                <label class="check-item"><input type="checkbox" id="c5"/> Soy fiel en el diezmo</label>
+                <label class="check-item"><input type="checkbox" id="c6"/> Oro por mi comunidad</label>
+              </div>
+              <p class="sidebar-note mt-sm" id="checklist-result">Marca las que practicas habitualmente.</p>
+            </div>
+          </aside>
+        </div>
+
+        <div class="application-block fade-up">
+          <div class="application-icon" aria-hidden="true">🌱</div>
+          <div class="application-content">
+            <h3>¿Cómo aplico esto en mi vida?</h3>
+            <ul class="application-list">
+              <li>Define en qué área servirás en tu iglesia local este mes.</li>
+              <li>Adopta un hábito diario de estudio bíblico — aunque sean 15 minutos.</li>
+              <li>Identifica a un conocido con quien compartir tu fe esta semana.</li>
+            </ul>
+            <div class="reflection-prompt">
+              <span class="reflection-icon" aria-hidden="true">💭</span>
+              <strong>Reflexión personal:</strong> Si todos los creyentes de tu iglesia tuviesen 
+              el mismo nivel de compromiso que tú, ¿cómo estaría la iglesia? 
+              ¿Qué necesitas cambiar?
+            </div>
+          </div>
+        </div>
+
+        <div class="section-quiz fade-up" id="quiz-creyente">
+          <div class="quiz-header">
+            <span class="quiz-icon" aria-hidden="true">🧩</span>
+            <h3>Verifica tu comprensión</h3>
+          </div>
+          <div class="quiz-question-mini">
+            <p class="q-text">¿Qué describe 1 Pedro 2:9 sobre los creyentes?</p>
+            <div class="q-options">
+              <button class="q-opt" data-correct="false">Solo los pastores son sacerdotes de Dios</button>
+              <button class="q-opt" data-correct="true">Todo creyente es parte de un "real sacerdocio"</button>
+              <button class="q-opt" data-correct="false">Solo los bautizados tienen acceso a Dios</button>
+            </div>
+            <div class="q-feedback" hidden></div>
+          </div>
+        </div>
+
+        <nav class="section-nav" aria-label="Avanzar sección">
+          <button class="btn btn-prev" data-target="unidad">← Unidad y Comunidad</button>
+          <button class="btn btn-next" data-target="quiz">Quiz Completo →</button>
+        </nav>
+      </div>
+    </section>
+
+    <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+         SECCIÓN 7: QUIZ INTERACTIVO COMPLETO
+    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+    <section id="quiz" class="page-section" aria-labelledby="quiz-title" hidden>
+      <div class="section-inner">
+
+        <header class="section-header">
+          <div class="section-number fade-up">07</div>
+          <h2 id="quiz-title" class="section-title fade-up">Quiz <em>Interactivo</em></h2>
+          <p class="section-lead fade-up">
+            Evalúa tu comprensión del estudio completo. 7 preguntas sobre todos los temas estudiados.
+          </p>
+        </header>
+
+        <!-- Pantalla de inicio del quiz -->
+        <div id="quiz-start-screen" class="quiz-screen fade-up">
+          <div class="quiz-intro-card">
+            <div class="quiz-intro-icon" aria-hidden="true">🧠</div>
+            <h3>¿Listo para el desafío?</h3>
+            <p>Este quiz evalúa tu conocimiento sobre la Iglesia según la Biblia. 
+            Responde con honestidad y aprende de cada pregunta.</p>
+            <div class="quiz-meta">
+              <span>📋 7 preguntas</span>
+              <span>⏱️ Sin límite de tiempo</span>
+              <span>✅ 1 intento</span>
+            </div>
+            <button id="start-quiz-btn" class="btn btn-primary btn-large">
+              Comenzar Quiz
+            </button>
+          </div>
+        </div>
+
+        <!-- Área del quiz activo -->
+        <div id="quiz-active-area" class="quiz-screen" hidden>
+          <div class="quiz-progress-header">
+            <div class="quiz-progress-bar-wrap">
+              <div id="quiz-progress-inner"></div>
+            </div>
+            <span id="quiz-counter">Pregunta 1 de 7</span>
+          </div>
+
+          <div id="quiz-question-area" class="quiz-card">
+            <p id="quiz-question-text" class="quiz-q-text"></p>
+            <div id="quiz-options-area" class="quiz-opts"></div>
+            <div id="quiz-feedback-area" class="quiz-feedback-box" hidden></div>
+            <button id="next-question-btn" class="btn btn-primary" hidden>
+              Siguiente pregunta →
+            </button>
+          </div>
+        </div>
+
+        <!-- Pantalla de resultados -->
+        <div id="quiz-results-screen" class="quiz-screen" hidden>
+          <div class="results-card fade-up">
+            <div id="results-icon" class="results-trophy" aria-hidden="true">🏆</div>
+            <h3 id="results-title">¡Estudio completado!</h3>
+            <div class="results-score">
+              <span id="score-display" class="score-number">0/7</span>
+              <span id="score-percent" class="score-percent">0%</span>
+            </div>
+            <p id="results-message" class="results-msg"></p>
+            <div id="results-breakdown" class="results-breakdown"></div>
+            <div class="results-actions">
+              <button id="retry-quiz-btn" class="btn btn-outline">Reintentar</button>
+              <button class="btn btn-primary" data-target="recursos">Ver Recursos →</button>
+            </div>
+          </div>
+        </div>
+
+        <nav class="section-nav" aria-label="Navegar">
+          <button class="btn btn-prev" data-target="creyente">← El Creyente</button>
+          <button class="btn btn-next" data-target="recursos">Recursos →</button>
+        </nav>
+      </div>
+    </section>
+
+    <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+         SECCIÓN 8: RECURSOS ADICIONALES
+    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+    <section id="recursos" class="page-section" aria-labelledby="recursos-title" hidden>
+      <div class="section-inner">
+
+        <header class="section-header">
+          <div class="section-number fade-up">08</div>
+          <h2 id="recursos-title" class="section-title fade-up">Recursos <em>Adicionales</em></h2>
+          <p class="section-lead fade-up">
+            Profundiza tu estudio con estos recursos oficiales y bíblicos. 
+            Todo verificado y de fuentes confiables.
+          </p>
+        </header>
+
+        <!-- Recursos externos en tarjetas -->
+        <div class="resources-grid fade-up">
+
+          <a href="https://adventist.org" target="_blank" rel="noopener noreferrer" class="resource-card" aria-label="Conoce la Iglesia Adventista oficial">
+            <div class="rc-header">
+              <span class="rc-icon">⛪</span>
+              <span class="rc-tag">Oficial</span>
+            </div>
+            <h3>Conoce la Iglesia</h3>
+            <p>Sitio oficial de la IASD. Historia, misión y estructura de la iglesia global.</p>
+            <span class="rc-url">adventist.org/church</span>
+          </a>
+
+          <a href="https://www.adventist.org/beliefs/" target="_blank" rel="noopener noreferrer" class="resource-card" aria-label="28 Creencias Fundamentales">
+            <div class="rc-header">
+              <span class="rc-icon">📜</span>
+              <span class="rc-tag">Doctrina</span>
+            </div>
+            <h3>28 Creencias Fundamentales</h3>
+            <p>Las creencias oficiales de la IASD explicadas bíblicamente, incluyendo la doctrina de la Iglesia.</p>
+            <span class="rc-url">adventist.org/beliefs</span>
+          </a>
+
+          <a href="https://www.biblegateway.com/passage/?search=Efesios%204%3A1-16&version=RVR1960" target="_blank" rel="noopener noreferrer" class="resource-card" aria-label="Efesios 4 en Bible Gateway">
+            <div class="rc-header">
+              <span class="rc-icon">📖</span>
+              <span class="rc-tag">Biblia</span>
+            </div>
+            <h3>Efesios 4 — La Iglesia</h3>
+            <p>Lee el pasaje clave sobre la unidad, dones y madurez de la Iglesia en Bible Gateway.</p>
+            <span class="rc-url">biblegateway.com</span>
+          </a>
+
+          <a href="https://www.biblegateway.com/passage/?search=Apocalipsis+12&version=RVR1960" target="_blank" rel="noopener noreferrer" class="resource-card" aria-label="Apocalipsis 12 — Iglesia Remanente">
+            <div class="rc-header">
+              <span class="rc-icon">🔔</span>
+              <span class="rc-tag">Profecía</span>
+            </div>
+            <h3>Apocalipsis 12 — Remanente</h3>
+            <p>La profecía sobre la iglesia del tiempo del fin. Estudio en texto completo.</p>
+            <span class="rc-url">biblegateway.com</span>
+          </a>
+
+          <a href="https://www.egwwritings.org/" target="_blank" rel="noopener noreferrer" class="resource-card" aria-label="Escritos de Elena G. de White">
+            <div class="rc-header">
+              <span class="rc-icon">✍️</span>
+              <span class="rc-tag">Profecía</span>
+            </div>
+            <h3>Escritos de E.G. de White</h3>
+            <p>Accede a los escritos completos de la cofundadora adventista sobre la Iglesia y la misión.</p>
+            <span class="rc-url">egwwritings.org</span>
+          </a>
+
+          <a href="https://www.biblegateway.com/passage/?search=Apocalipsis+14%3A6-12&version=RVR1960" target="_blank" rel="noopener noreferrer" class="resource-card" aria-label="Tres mensajes angelicales">
+            <div class="rc-header">
+              <span class="rc-icon">🌍</span>
+              <span class="rc-tag">Misión</span>
+            </div>
+            <h3>Tres Mensajes Angélicos</h3>
+            <p>El mensaje misionero central de la iglesia adventista en Apocalipsis 14:6-12.</p>
+            <span class="rc-url">biblegateway.com</span>
+          </a>
+
+        </div>
+
+        <!-- Versículos para memorizar -->
+        <div class="memorize-section fade-up">
+          <h3>Versículos para memorizar</h3>
+          <div class="memory-verses">
+            <div class="mv-item">
+              <span class="mv-ref">Mateo 16:18</span>
+              <p>"...edificaré mi iglesia; y las puertas del Hades no prevalecerán contra ella."</p>
+            </div>
+            <div class="mv-item">
+              <span class="mv-ref">Apocalipsis 12:17</span>
+              <p>"...los que guardan los mandamientos de Dios y tienen el testimonio de Jesucristo."</p>
+            </div>
+            <div class="mv-item">
+              <span class="mv-ref">Efesios 4:3</span>
+              <p>"Solícitos en guardar la unidad del Espíritu en el vínculo de la paz."</p>
+            </div>
+            <div class="mv-item">
+              <span class="mv-ref">1 Pedro 2:9</span>
+              <p>"Mas vosotros sois linaje escogido, real sacerdocio, nación santa..."</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Llamada final -->
+        <div class="final-cta fade-up">
+          <div class="final-cta-inner">
+            <h3>¿Has completado el estudio?</h3>
+            <p>
+              Si este estudio ha tocado tu corazón y deseas profundizar en la fe adventista, 
+              te invitamos a conectar con tu iglesia local o solicitar más estudios bíblicos.
+            </p>
+            <div class="final-actions">
+              <button class="btn btn-primary" data-target="inicio">← Volver al inicio</button>
+              <a href="https://adventist.org" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+                Encontrar una iglesia
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <nav class="section-nav" aria-label="Navegar">
+          <button class="btn btn-prev" data-target="quiz">← Quiz</button>
+        </nav>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ══════════════════════════════════════════════════
+       FOOTER
+  ══════════════════════════════════════════════════ -->
+  <footer id="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="brand-cross" aria-hidden="true">✦</span>
+        <span class="brand-name">Verdad Presente</span>
+      </div>
+      <p class="footer-verse">
+        "Santifícalos en tu verdad; tu palabra es verdad." — Juan 17:17
+      </p>
+      <p class="footer-note">
+        Estudio bíblico basado en las 28 Creencias Fundamentales de la IASD · Principio de Sola Scriptura
+      </p>
+      <div class="footer-links">
+        <a href="https://www.adventist.org/beliefs/" target="_blank" rel="noopener noreferrer">28 Creencias</a>
+        <a href="https://www.biblegateway.com" target="_blank" rel="noopener noreferrer">BibleGateway</a>
+        <a href="https://www.egwwritings.org/" target="_blank" rel="noopener noreferrer">E.G. de White</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Script principal -->
+  <script src="script.js"></script>
+</body>
+</html>
